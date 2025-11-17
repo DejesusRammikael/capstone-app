@@ -1,4 +1,4 @@
-import { Link } from "expo-router";
+import { useRouter } from "expo-router";
 import {
   StyleSheet,
   Text,
@@ -11,6 +11,7 @@ import React, { useState } from "react";
 const Studentlogin = () => {
   const [inputText, setinputText] = useState("");
   const [inputpassword, setinputpassword] = useState("");
+  const router = useRouter();
 
   return (
     <View style={styles.container}>
@@ -33,7 +34,10 @@ const Studentlogin = () => {
         value={inputpassword}
       />
 
-      <TouchableOpacity style={styles.loginbutton}>
+      <TouchableOpacity
+        style={styles.loginbutton}
+        onPress={() => router.push("/Student/studmaincontainer")}
+      >
         <Text style={styles.buttonText}>LOGIN</Text>
       </TouchableOpacity>
     </View>
